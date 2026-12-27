@@ -1576,8 +1576,7 @@
   MENUS.forEach(function(m){var c=document.createElement('button');c.type='button';c.className='kc-chip';c.textContent=m;c.onclick=function(){ask(m+'について教えてください');};menu.appendChild(c);});
   btn.onclick=function(){panel.classList.add('open');btn.style.display='none';
     if(!greeted){greeted=true;
-      add('こんにちは。けやき歯科です。下のメニューから選ぶか、知りたいことを入力してください。
-例：「明日は休み？」「駐車場はありますか？」','kc-ai');}};
+      add('こんにちは。けやき歯科です。下のメニューから選ぶか、知りたいことを入力してください。\n例：「明日は休み？」「駐車場はありますか？」','kc-ai');}};
   document.getElementById('kc-close').onclick=function(){panel.classList.remove('open');btn.style.display='';};
   function ask(q){
     add(q,'kc-me');history.push({role:'user',text:q});
