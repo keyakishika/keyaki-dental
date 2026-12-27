@@ -797,6 +797,19 @@
       .sp-fixed-bar .sp-map { background: var(--base-color); }
     }
   </style>
+<style>
+.kc-worry-head{font-weight:bold;font-size:18px;color:#2b5842}
+.kc-worry-sub{font-size:13px;color:#888;margin:4px 0 12px}
+.kc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kc-chip{border:1px solid #2b5842;background:#fff;color:#2b5842;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:bold;cursor:pointer}
+.kc-chip.on{background:#2b5842;color:#fff}
+.kc-list{display:flex;flex-direction:column;gap:12px}
+.kc-card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e3ded2;border-left:5px solid #2b5842;border-radius:10px;padding:16px 18px}
+.kc-cat{background:#f0ece1;color:#2b5842;font-size:12px;font-weight:bold;border-radius:999px;padding:4px 12px}
+.kc-card h3{font-size:16.5px;line-height:1.55;margin:10px 0 0}
+.kc-read{display:block;text-align:right;margin-top:10px}
+.kc-read span{background:#2b5842;color:#fff;font-weight:bold;font-size:13px;border-radius:999px;padding:8px 18px;display:inline-block}
+</style>
 </head>
 <body>
 
@@ -928,98 +941,52 @@
       <div class="inner">
         <div class="sec-head">
           <span class="en">ARTICLES</span>
-          <h2 id="column-list-heading">コラム一覧（全5回）</h2>
+          <h2 id="column-list-heading">お口の健康コラム</h2>
         </div>
 
-        <div class="column-grid">
-          <!-- コラム 第1回 -->
-          <article class="column-card">
-            <div>
-              <div class="column-meta">
-                <span class="column-cat-tag">予防歯科・歯周病治療</span>
-                <span class="column-sample-label">お口の健康コラム 第1回</span>
-              </div>
-              <h3>歯ぐきの出血や腫れが見られたときの受診の目安</h3>
-              <p class="column-excerpt">
-                歯磨きの際に歯ぐきから血が出たり、腫れが気になったりすることがあります。一時的なブラッシング圧の影響だけでなく、歯ぐき<span class="column-mosaic">の炎症や歯周病のサインとなっている場合もあります。歯周病は自覚症状が乏しいまま進むこともあるため、早めの状態確認が大切です。ご自宅の歯磨きでは落としきれない歯石や汚れはクリーニング等で整えていきます。経過や症状には個人差があります。</span>
-              </p>
-            </div>
-            <div class="column-footer">
-              <a href="column-01.html" class="column-more-link">続きはこちら →</a>
-            </div>
-          </article>
-
-          <!-- コラム 第2回 -->
-          <article class="column-card">
-            <div>
-              <div class="column-meta">
-                <span class="column-cat-tag">一般歯科</span>
-                <span class="column-sample-label">お口の健康コラム 第2回</span>
-              </div>
-              <h3>冷たいものや甘いものがしみるときの見分け方と相談のポイント</h3>
-              <p class="column-excerpt">
-                冷たい飲み物や甘いものを口にしたとき、あるいは歯磨きの際に風や水が当たったときに「キーン」としみることがあります。むし歯のサイン<span class="column-mosaic">をはじめ、知覚過敏や詰め物・被せ物の変化、噛み合わせの負担などいくつかのきっかけが関係していることがあります。自己判断で決めつけず、刺激が続くかや噛んだときの反応などを整理してご相談いただくとスムーズです。経過や痛みの感じ方には個人差があります。</span>
-              </p>
-            </div>
-            <div class="column-footer">
-              <a href="column-02.html" class="column-more-link">続きはこちら →</a>
-            </div>
-          </article>
-
-          <!-- コラム 第3回 -->
-          <article class="column-card">
-            <div>
-              <div class="column-meta">
-                <span class="column-cat-tag">小児歯科</span>
-                <span class="column-sample-label">お口の健康コラム 第3回</span>
-              </div>
-              <h3>お子様が歯医者の雰囲気に少しずつ慣れるための工夫</h3>
-              <p class="column-excerpt">
-                初めての歯科医院や、以前受診した際に泣いてしまった経験があると、お子様が緊張したり不安になったりするのは自然なことです。「歯をピカピカにしに行こうね」と前向きに声をかけ、ご機嫌よく<span class="column-mosaic">過ごしやすい時間帯をご予約いただくとスムーズです。無理やり進めることはせず、診療台に座る練習や器具に触れることから少しずつ慣れていただけるよう配慮しています。キッズスペースや絵本・マンガもご用意しており、慣れるペースには個人差があります。</span>
-              </p>
-            </div>
-            <div class="column-footer">
-              <a href="column-03.html" class="column-more-link">続きはこちら →</a>
-            </div>
-          </article>
-
-          <!-- コラム 第4回 -->
-          <article class="column-card">
-            <div>
-              <div class="column-meta">
-                <span class="column-cat-tag">入れ歯・義歯</span>
-                <span class="column-sample-label">お口の健康コラム 第4回</span>
-              </div>
-              <h3>入れ歯の痛みやガタつきを感じたときに確認したいポイント</h3>
-              <p class="column-excerpt">
-                入れ歯を使い続けているうちに、部分的な痛みや擦れ、噛んだときの浮き・ガタつきを感じることがあります。使い始めだけでなく、しばらく使っていた入れ歯でも、お口や入れ歯側の状態変化によって違和感が起こり得ます。<span class="column-mosaic">どのあたりが痛むか、食事中や外したあとなどどの場面で気になるかを確認し、ご自身で削ったり曲げたりせずに現在お使いの入れ歯を持参のうえご相談ください。適合感や調整の回数・経過には個人差があります。</span>
-              </p>
-            </div>
-            <div class="column-footer">
-              <a href="column-04.html" class="column-more-link">続きはこちら →</a>
-            </div>
-          </article>
-
-          <!-- コラム 第5回 -->
-          <article class="column-card">
-            <div>
-              <div class="column-meta">
-                <span class="column-cat-tag">矯正歯科</span>
-                <span class="column-sample-label">お口の健康コラム 第5回</span>
-              </div>
-              <h3>歯並びや噛み合わせが気になるときに知っておきたい相談のタイミングと確認ポイント</h3>
-              <p class="column-excerpt">
-                歯並びのガタつきや隙間、前歯の突出、噛み合わせの違和感など、見た目や噛み心地が気になり始めたときに、まずは情報を整理して相談を検討することが大切です。笑顔や口元の見た目が気になるとき、噛みにくさや磨き残しが気になるとき、<span class="column-mosaic">またお子様の永久歯への生え変わりや顎の成長・癖について相談したいときなど、気になる点やご希望を整理しておくとスムーズです。治療方法や期間・費用・一般的な注意点については事前に分かりやすくご説明しており、経過には個人差があります。</span>
-              </p>
-            </div>
-            <div class="column-footer">
-              <a href="column-05.html" class="column-more-link">続きはこちら →</a>
-            </div>
-          </article>
+        <div class="kc-worry-head">お悩みから探す</div>
+        <p class="kc-worry-sub">当てはまるものをタップしてください</p>
+        <div class="kc-chips"><button class="kc-chip on" data-worry="すべて">すべて</button><button class="kc-chip" data-worry="歯ぐきの出血・腫れ">歯ぐきの出血・腫れ</button><button class="kc-chip" data-worry="しみる・痛い">しみる・痛い</button><button class="kc-chip" data-worry="子どもの受診">子どもの受診</button><button class="kc-chip" data-worry="入れ歯の不具合">入れ歯の不具合</button><button class="kc-chip" data-worry="歯並び・噛み合わせ">歯並び・噛み合わせ</button></div>
+        <div class="kc-list">
+<a class="kc-card" data-worry="歯ぐきの出血・腫れ" href="column-01.html">
+            <span class="kc-cat">予防歯科・歯周病治療</span>
+            <h3>歯ぐきの出血や腫れが見られたときの受診の目安</h3>
+            <span class="kc-read"><span>読む →</span></span>
+          </a>
+<a class="kc-card" data-worry="しみる・痛い" href="column-02.html">
+            <span class="kc-cat">一般歯科</span>
+            <h3>冷たいものや甘いものがしみるときの見分け方と相談のポイント</h3>
+            <span class="kc-read"><span>読む →</span></span>
+          </a>
+<a class="kc-card" data-worry="子どもの受診" href="column-03.html">
+            <span class="kc-cat">小児歯科</span>
+            <h3>お子様が歯医者の雰囲気に少しずつ慣れるための工夫</h3>
+            <span class="kc-read"><span>読む →</span></span>
+          </a>
+<a class="kc-card" data-worry="入れ歯の不具合" href="column-04.html">
+            <span class="kc-cat">入れ歯・義歯</span>
+            <h3>入れ歯の痛みやガタつきを感じたときに確認したいポイント</h3>
+            <span class="kc-read"><span>読む →</span></span>
+          </a>
+<a class="kc-card" data-worry="歯並び・噛み合わせ" href="column-05.html">
+            <span class="kc-cat">矯正歯科</span>
+            <h3>歯並びや噛み合わせが気になるときに知っておきたい相談のタイミングと確認ポイント</h3>
+            <span class="kc-read"><span>読む →</span></span>
+          </a>
         </div>
+        <script>
+        (function(){
+          var chips=document.querySelectorAll('.kc-chip'),cards=document.querySelectorAll('.kc-card');
+          chips.forEach(function(c){c.onclick=function(){
+            chips.forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+            var w=c.getAttribute('data-worry');
+            cards.forEach(function(k){k.style.display=(w==='すべて'||k.getAttribute('data-worry')===w)?'':'none'});
+          }});
+        })();
+        </script>
 
         <p class="column-notice-note">
-          ※各記事の全文は「続きはこちら →」よりご覧いただけます。お口の状態や必要なケア・治療の経過には個人差がございますので、気になる症状やご相談は<a href="tel:0489812002" class="inline-text-link">048-981-2002</a>までお問い合わせください。
+          ※各記事の全文は「読む」をタップしてご覧いただけます。お口の状態や必要なケア・治療の経過には個人差がございますので、気になる症状やご相談は<a href="tel:0489812002" class="inline-text-link">048-981-2002</a>までお問い合わせください。
         </p>
       </div>
     </section>
