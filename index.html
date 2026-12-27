@@ -1535,7 +1535,8 @@
 #kc-head{background:#2b5842;color:#fff;padding:12px 16px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
 #kc-head small{display:block;font-weight:normal;font-size:12px;opacity:.85}
 #kc-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
-#kc-msgs{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:8px}
+#kc-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+#kc-msgs{padding:12px;display:flex;flex-direction:column;gap:8px}
 .kc-m{max-width:85%;padding:9px 12px;border-radius:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .kc-ai{background:#fff;align-self:flex-start;border:1px solid #e3ded2}
 .kc-me{background:#2b5842;color:#fff;align-self:flex-end}
@@ -1556,8 +1557,7 @@
 <button id="kc-btn" type="button">💬 AIに質問</button>
 <div id="kc-panel" role="dialog" aria-label="AIチャット">
   <div id="kc-head"><span>けやき歯科<small>ご案内チャット</small></span><button id="kc-close" type="button" aria-label="閉じる">×</button></div>
-  <div id="kc-msgs"></div>
-  <div id="kc-menu"></div>
+  <div id="kc-scroll"><div id="kc-msgs"></div><div id="kc-menu"></div></div>
   <div id="kc-foot">
     <form id="kc-form"><input id="kc-input" type="text" placeholder="ご質問を入力してください" maxlength="500" autocomplete="off"><button id="kc-send" type="submit">送信</button></form>
     <a id="kc-tel" href="tel:0489812002">📞 電話する（048-981-2002）</a>
@@ -1568,11 +1568,11 @@
 (function(){
   var API='https://keyaki-chat.k0489812002-5fb.workers.dev';
   var btn=document.getElementById('kc-btn'),panel=document.getElementById('kc-panel'),
-      msgs=document.getElementById('kc-msgs'),menu=document.getElementById('kc-menu'),
+      msgs=document.getElementById('kc-msgs'),scroll=document.getElementById('kc-scroll'),menu=document.getElementById('kc-menu'),
       form=document.getElementById('kc-form'),input=document.getElementById('kc-input'),
       send=document.getElementById('kc-send'),history=[],greeted=false;
   var MENUS=['診療時間・アクセス','予約の方法','料金について','矯正歯科について','子どもの受診','休診日'];
-  function add(text,cls){var d=document.createElement('div');d.className='kc-m '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+  function add(text,cls){var d=document.createElement('div');d.className='kc-m '+cls;d.textContent=text;msgs.appendChild(d);scroll.scrollTop=scroll.scrollHeight;return d;}
   MENUS.forEach(function(m){var c=document.createElement('button');c.type='button';c.className='kc-chip';c.textContent=m;c.onclick=function(){ask(m+'について教えてください');};menu.appendChild(c);});
   btn.onclick=function(){panel.classList.add('open');btn.style.display='none';
     if(!greeted){greeted=true;
@@ -1586,12 +1586,12 @@
     .then(function(d){var t=d.reply||'申し訳ありません。お電話（048-981-2002）でご相談ください。';
       wait.textContent=t;history.push({role:'model',text:t});})
     .catch(function(){wait.textContent='通信エラーが発生しました。お電話（048-981-2002）でご相談ください。';})
-    .finally(function(){send.disabled=false;msgs.scrollTop=msgs.scrollHeight;});
+    .finally(function(){send.disabled=false;scroll.scrollTop=scroll.scrollHeight;});
   }
   function fit(){if(window.visualViewport&&panel.classList.contains('open')&&window.innerWidth<=768){
       panel.style.height=(window.visualViewport.height-16)+'px';
       panel.style.top=(window.visualViewport.offsetTop+8)+'px';panel.style.bottom='auto';
-      msgs.scrollTop=msgs.scrollHeight;}}
+      scroll.scrollTop=scroll.scrollHeight;}}
   if(window.visualViewport){window.visualViewport.addEventListener('resize',fit);window.visualViewport.addEventListener('scroll',fit);}
   input.addEventListener('focus',function(){setTimeout(fit,300);});
   form.onsubmit=function(e){e.preventDefault();var q=input.value.trim();if(!q)return;input.value='';ask(q);};
