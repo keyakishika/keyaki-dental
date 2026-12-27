@@ -1530,28 +1530,39 @@
 <!-- AIチャット -->
 <style>
 #kc-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#2b5842;color:#fff;border:none;border-radius:999px;padding:14px 20px;font-size:15px;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
-#kc-panel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(360px,calc(100vw - 32px));height:min(520px,calc(100dvh - 110px));background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-size:14px}
+#kc-panel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 110px));background:#f7f5f0;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-size:14px}
 #kc-panel.open{display:flex}
 #kc-head{background:#2b5842;color:#fff;padding:12px 16px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
-#kc-close{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
-#kc-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f7f5f0}
+#kc-head small{display:block;font-weight:normal;font-size:12px;opacity:.85}
+#kc-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+#kc-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .kc-m{max-width:85%;padding:9px 12px;border-radius:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
 .kc-ai{background:#fff;align-self:flex-start;border:1px solid #e3ded2}
 .kc-me{background:#2b5842;color:#fff;align-self:flex-end}
-#kc-menu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f7f5f0}
-.kc-chip{border:1px solid #2b5842;color:#2b5842;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
-#kc-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3ded2}
-#kc-input{flex:1;border:1px solid #ccc;border-radius:999px;padding:10px 14px;font-size:14px}
-#kc-send{background:#d46b43;color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:bold;cursor:pointer}
+#kc-menu{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:4px 12px 10px}
+.kc-chip{border:1px solid #2b5842;color:#2b5842;background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+#kc-foot{background:#fff;border-top:1px solid #e3ded2;padding:10px}
+#kc-form{display:flex;gap:8px}
+#kc-input{flex:1;border:1px solid #ccc;border-radius:10px;padding:11px 14px;font-size:16px;min-width:0}
+#kc-send{background:#2b5842;color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:bold;cursor:pointer}
 #kc-send:disabled{opacity:.5}
-@media(max-width:768px){#kc-btn{bottom:72px}#kc-panel{bottom:132px;height:min(520px,calc(100dvh - 170px))}}
+#kc-tel{display:block;text-align:center;margin-top:8px;border:1px solid #2b5842;color:#2b5842;border-radius:10px;padding:10px;font-weight:bold;text-decoration:none}
+#kc-note{font-size:11px;color:#777;margin:8px 2px 0;line-height:1.5}
+@media(max-width:768px){
+#kc-btn{bottom:72px}
+#kc-panel{left:8px;right:8px;top:8px;bottom:8px;width:auto;height:auto;border-radius:14px}
+}
 </style>
 <button id="kc-btn" type="button">💬 AIに質問</button>
 <div id="kc-panel" role="dialog" aria-label="AIチャット">
-  <div id="kc-head"><span>けやき歯科 AI案内</span><button id="kc-close" type="button" aria-label="閉じる">×</button></div>
+  <div id="kc-head"><span>けやき歯科<small>ご案内チャット</small></span><button id="kc-close" type="button" aria-label="閉じる">×</button></div>
   <div id="kc-msgs"></div>
   <div id="kc-menu"></div>
-  <form id="kc-form"><input id="kc-input" type="text" placeholder="知りたいことを入力してください" maxlength="500" autocomplete="off"><button id="kc-send" type="submit">送信</button></form>
+  <div id="kc-foot">
+    <form id="kc-form"><input id="kc-input" type="text" placeholder="ご質問を入力してください" maxlength="500" autocomplete="off"><button id="kc-send" type="submit">送信</button></form>
+    <a id="kc-tel" href="tel:0489812002">📞 電話する（048-981-2002）</a>
+    <p id="kc-note">このチャットは医院のご案内です。診断や治療方針は、診察時に歯科医師がご説明します。</p>
+  </div>
 </div>
 <script>
 (function(){
@@ -1563,11 +1574,11 @@
   var MENUS=['診療時間・アクセス','予約の方法','料金について','矯正歯科について','子どもの受診','休診日'];
   function add(text,cls){var d=document.createElement('div');d.className='kc-m '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
   MENUS.forEach(function(m){var c=document.createElement('button');c.type='button';c.className='kc-chip';c.textContent=m;c.onclick=function(){ask(m+'について教えてください');};menu.appendChild(c);});
-  btn.onclick=function(){panel.classList.toggle('open');
-    if(panel.classList.contains('open')&&!greeted){greeted=true;
-      add('こんにちは。けやき歯科です。下のメニューから選ぶか、知りたいことを入力してください。\n例：「明日は休み？」「駐車場はありますか？」','kc-ai');}
-    if(panel.classList.contains('open'))input.focus();};
-  document.getElementById('kc-close').onclick=function(){panel.classList.remove('open');};
+  btn.onclick=function(){panel.classList.add('open');btn.style.display='none';
+    if(!greeted){greeted=true;
+      add('こんにちは。けやき歯科です。下のメニューから選ぶか、知りたいことを入力してください。
+例：「明日は休み？」「駐車場はありますか？」','kc-ai');}};
+  document.getElementById('kc-close').onclick=function(){panel.classList.remove('open');btn.style.display='';};
   function ask(q){
     add(q,'kc-me');history.push({role:'user',text:q});
     send.disabled=true;var wait=add('考え中…','kc-ai');
